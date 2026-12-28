@@ -1,0 +1,45 @@
+@font-face { font-family: 'Baloo 2'; src: url('/schlicht/baloo-2.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Atkinson; src: url('/schlicht/atkinson.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Atkinson; src: url('/schlicht/atkinson-fett.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --tinte: #1b2559; --leise: #4a5580; --marke: #3d5ae0; --dunkel: #2f43b4; --grund: #f5f6fc; --linie: #d5daee; --gelb: #fff1cc; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font: 1.0625rem/1.5 Atkinson, system-ui, sans-serif; overflow-wrap: anywhere; }
+h1, h2, .marke { font-family: 'Baloo 2', system-ui, sans-serif; line-height: 1.15; margin: 0; }
+h1 { font-size: 2.2rem; } h2 { font-size: 1.35rem; } p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+a { color: var(--dunkel); text-underline-offset: .2em; } [hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--marke); outline-offset: 2px; border-radius: 6px; } main:focus { outline: none; }
+.leise { color: var(--leise); font-size: 1rem; } .leer { color: var(--leise); }
+header { background: #fff; border-bottom: 1px solid var(--linie); padding: .75rem max(1rem, calc((100vw - 68rem) / 2)) 0; }
+header > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; }
+.marke { font-size: 1.5rem; font-weight: 800; color: var(--tinte); text-decoration: none; } header .marke { gap: .4rem; } .marke span { font-weight: 500; color: var(--leise); }
+summary { text-decoration: underline; text-underline-offset: .2em; color: var(--dunkel); cursor: pointer; } header a, summary, td a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+nav ul { display: flex; gap: .25rem; } nav a { padding: 0 .9rem; min-height: 3rem; white-space: nowrap; text-decoration: none; color: var(--tinte); border-bottom: 4px solid transparent; }
+nav a:hover { background: var(--grund); } nav [aria-current] { border-color: var(--marke); font-weight: 700; } nav a:focus-visible { outline-offset: -3px; }
+main { max-width: 70rem; margin: 0 auto; padding: 1.75rem 1rem 6rem; display: grid; gap: 1.25rem; } main > * { min-width: 0; }
+.tor { max-width: 30rem; padding-top: 12vh; justify-items: start; } .tor form, .tor details { width: 100%; }
+.kasten, .karten > li, .texte > li { background: #fff; border: 1px solid var(--linie); border-radius: 1rem; padding: 1.25rem; min-width: 0; }
+.kasten { display: grid; gap: .9rem; justify-items: start; align-content: start; } .kasten > * { max-width: 100%; } .kasten > :is(form, ul, ol, details) { width: 100%; }
+.zwei { display: grid; gap: 1.25rem; } 
+.karten { display: grid; gap: 1rem; } .karten > li, .texte > li { display: grid; gap: .6rem; align-content: start; justify-items: start; } .karten .gross { font-weight: 700; } .link { color: var(--leise); font-size: 1rem; }
+@media (min-width: 48rem) { .zwei, .karten { grid-template-columns: 1fr 1fr; } }
+.texte { display: grid; gap: .75rem; } .geaendert { border-color: var(--marke) !important; box-shadow: inset 5px 0 0 var(--marke); }
+.achtung { background: var(--gelb); border-radius: .75rem; padding: .75rem 1rem; }
+form { display: grid; gap: .4rem; justify-items: start; } form .knopf { margin-top: .6rem; } label { font-weight: 700; }
+input, textarea, select { width: 100%; min-height: 3rem; padding: .6rem .8rem; border: 1.5px solid #747fa8; border-radius: .6rem; font: inherit; color: inherit; background: #fff; } textarea { resize: vertical; }
+input[type=date] { width: auto; }
+.filter { display: grid; gap: 1rem; align-items: end; } .filter a { display: inline-flex; align-items: center; min-height: 3rem; } @media (min-width: 48rem) { .filter { grid-template-columns: 1fr 1fr auto; }  }
+.knopf { display: inline-flex; align-items: center; min-height: 3rem; padding: .5rem 1.25rem; border: 2px solid var(--marke); border-radius: .75rem; background: var(--marke); color: #fff; font: 700 1.0625rem/1.2 Atkinson, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.knopf:hover { background: var(--dunkel); border-color: var(--dunkel); } .knopf:disabled { background: #e6e9f5; border-color: #e6e9f5; color: var(--leise); cursor: default; }
+.knopf.zwei { display: inline-flex; background: #fff; color: var(--dunkel); } .knopf.zwei:hover { background: var(--grund); }
+.wort { min-height: 2.75rem; padding: 0 .25rem; border: 0; background: none; color: var(--dunkel); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.reihe { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.liste li { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--linie); }
+@media (max-width: 40rem) { nav ul { display: grid; grid-template-columns: repeat(4, auto); } nav a { justify-content: center; padding: 0 .3rem; } }
+#ansage { position: fixed; left: 50%; bottom: 1.25rem; transform: translate(-50%, 6rem); max-width: min(92vw, 34rem); width: max-content; background: var(--tinte); color: #fff; padding: .8rem 1.25rem; border-radius: .75rem; visibility: hidden; transition: transform .2s; }
+#ansage.da { transform: translate(-50%, 0); visibility: visible; } #ansage.schlecht { background: #9b2c1a; }
+@media (prefers-reduced-motion: reduce) { #ansage { transition: none; } }
+.stand { padding: .6rem 1rem; border-radius: .75rem; background: #e4f3e8; justify-self: start; } .stand.wartet { background: var(--gelb); }
+.schritte { display: grid; gap: .5rem; padding-left: 1.4rem; list-style: decimal; } details[open] summary { margin-bottom: .5rem; }
+.tor > a, .kasten > a, .schritte a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* Safari zeichnet Auswahlfelder sonst zu niedrig. Der Pfeil besteht aus zwei Flächen. */
+select { appearance: none; -webkit-appearance: none; padding-right: 2.5rem; background: linear-gradient(45deg, transparent 50%, var(--tinte) 50%) right 1.35rem center / .4rem .4rem no-repeat, linear-gradient(-45deg, transparent 50%, var(--tinte) 50%) right .95rem center / .4rem .4rem no-repeat, #fff; }
